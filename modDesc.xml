@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<modDesc descVersion="113">
+<modDesc descVersion="117">
     <author>Nalathan</author>
-    <version>1.0.1.0</version>
+    <version>1.0.2.0</version>
     <title>
         <en>Herbicide Weed Cleanup</en>
         <de>Unkraut Aufräumen</de>
@@ -16,6 +16,9 @@ Works exactly like the base game's herbicide effect otherwise: spot spraying, Pr
 
 GitHub: https://github.com/Nalathan01/FS25_HerbicideWeedCleanup/issues
 
+Changelog 1.0.2.0:
+- Multiplayer: the cleanup setting is now chosen by the server admin and applies to all players
+
 Changelog 1.0.1.0:
 - Delayed mode: sprayed areas are now kept in the savegame and are still cleaned up next month after a restart
 - Delayed mode: withered weeds are no longer cleared too early when spraying again after a longer break]]></en>
@@ -27,6 +30,9 @@ Ansonsten funktioniert die Herbizid-Wirkung genau wie im Basisspiel: Spot Sprayi
 
 GitHub: https://github.com/Nalathan01/FS25_HerbicideWeedCleanup/issues
 
+Changelog 1.0.2.0:
+- Multiplayer: Die Einstellung wird jetzt vom Server-Admin gewählt und gilt für alle Spieler
+
 Changelog 1.0.1.0:
 - Verzögerter Modus: gespritzte Flächen bleiben jetzt im Spielstand erhalten und werden auch nach einem Neustart im Folgemonat aufgeräumt
 - Verzögerter Modus: verwelktes Unkraut wird beim erneuten Spritzen nach längerer Pause nicht mehr zu früh entfernt]]></de>
@@ -37,6 +43,9 @@ Un paramètre de jeu (« Immédiat » / « Différé ») permet de choisir entre
 L'effet de l'herbicide fonctionne sinon exactement comme dans le jeu de base : la pulvérisation localisée, Precision Farming, le score environnemental, etc. ne sont pas affectés, seul le graphisme des mauvaises herbes flétries restantes est supprimé. Entièrement compatible avec les serveurs dédiés et le multijoueur.
 
 GitHub: https://github.com/Nalathan01/FS25_HerbicideWeedCleanup/issues
+
+Changelog 1.0.2.0 :
+- Multijoueur : le paramètre est désormais choisi par l'administrateur du serveur et s'applique à tous les joueurs
 
 Changelog 1.0.1.0 :
 - Mode différé : les zones pulvérisées sont désormais conservées dans la sauvegarde et sont nettoyées le mois suivant même après un redémarrage

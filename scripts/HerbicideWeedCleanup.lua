@@ -6,6 +6,7 @@ HerbicideWeedCleanup.ACTIVE_GRACE_PERIOD = 15000
 HerbicideWeedCleanup.AREA_MARGIN = 2
 HerbicideWeedCleanup.FILE_NAME = "herbicideWeedCleanup.xml"
 
+source(HerbicideWeedCleanup.modDirectory .. "scripts/HerbicideWeedCleanupSettingsEvent.lua")
 source(HerbicideWeedCleanup.modDirectory .. "scripts/HerbicideWeedCleanupSettings.lua")
 
 HerbicideWeedCleanup.settings = HerbicideWeedCleanupSettings.new(HerbicideWeedCleanup)
@@ -107,6 +108,7 @@ end
 
 function HerbicideWeedCleanup:update(dt)
     self.clock = (self.clock or 0) + dt
+    self.settings:updateClientSync(dt)
 
     if self.activeArea == nil then
         return

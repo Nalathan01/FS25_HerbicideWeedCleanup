@@ -44,7 +44,37 @@ function HerbicideWeedCleanupSettings:normalizeMode(mode)
     return mode
 end
 
+function HerbicideWeedCleanupSettings:isRemoteClient()
+    return g_currentMission ~= nil and g_currentMission.getIsServer ~= nil and g_currentMission:getIsServer() ~= true and g_client ~= nil
+end
+
+function HerbicideWeedCleanupSettings:applyRemoteMode(mode)
+    self.mode = self:normalizeMode(mode)
+    self.serverValuesReceived = true
+    if self.settingsInitialized then
+        self:setOptionTexts()
+    end
+end
+
+function HerbicideWeedCleanupSettings:updateClientSync(dt)
+    if self.serverValuesReceived == true or not self:isRemoteClient() then
+        return
+    end
+    if g_client == nil or g_client:getServerConnection() == nil then
+        return
+    end
+    self.syncMs = (self.syncMs or 0) - dt
+    if self.syncMs > 0 then
+        return
+    end
+    self.syncMs = 5000
+    g_client:getServerConnection():sendEvent(HerbicideWeedCleanupSettingsEvent.new(true, self.mode))
+end
+
 function HerbicideWeedCleanupSettings:loadSettings()
+    if self:isRemoteClient() then
+        return
+    end
     local mode = self.mode
     if g_savegameXML ~= nil and getXMLInt ~= nil then
         mode = Utils.getNoNil(getXMLInt(g_savegameXML, self:getSaveKey()), mode)
@@ -246,8 +276,20 @@ function HerbicideWeedCleanupSettings:onOptionFocus()
 end
 
 function HerbicideWeedCleanupSettings:onClickMode(a, b, c)
-    self.mode = self:normalizeMode(self:getStateFromCallback(a, b, c))
+    local newMode = self:normalizeMode(self:getStateFromCallback(a, b, c))
+    if self:isRemoteClient() then
+        if g_currentMission.isMasterUser == true then
+            g_client:getServerConnection():sendEvent(HerbicideWeedCleanupSettingsEvent.new(false, newMode))
+        end
+        self:setOptionTexts()
+        self:onOptionFocus()
+        return
+    end
+    self.mode = newMode
     self:saveSettings()
+    if g_server ~= nil then
+        g_server:broadcastEvent(HerbicideWeedCleanupSettingsEvent.new(false, self.mode), false)
+    end
     self:setOptionTexts()
     self:onOptionFocus()
 end
